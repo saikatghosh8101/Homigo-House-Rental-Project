@@ -1,0 +1,125 @@
+<% layout("/layouts/boilerplate.ejs") %>
+
+    <body>
+        <div class="row mt-4 mb-5">
+            <div class="col-10 offset-1 col-lg-8 offset-lg-2">
+                <div class="edit-card">
+                    <div class="edit-card-header">
+                        <h2 class="edit-heading">Edit your Listing</h2>
+                        <p class="edit-subtext">Update the details below to keep your listing accurate.</p>
+                    </div>
+
+                    <form method="POST" action="/listings/<%= listing._id %>?_method=PUT"
+                        class="edit-form needs-validation" novalidate enctype="multipart/form-data">
+                        <div class="mb-3">
+                            <label for="title" class="form-label">Title</label>
+                            <input type="text" name="listing[title]" value="<%= listing.title %>" class="form-control"
+                                placeholder="e.g. Cozy Cabin in the Woods" required>
+                            <div class="valid-feedback">
+                                Title Looks good!
+                            </div>
+                            <div id="validationServer03Feedback" class="invalid-feedback">
+                                Please provide a valid title.
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="description" class="form-label">Description</label>
+                            <textarea name="listing[description]" class="form-control"
+                                placeholder="Describe your place..." required><%= listing.description %></textarea>
+                            <div class="valid-feedback">
+                                Description Looks good!
+                            </div>
+                            <div id="validationServer03Feedback" class="invalid-feedback">
+                                Please provide a valid description.
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <img src="<%= orinalImageUrl %>" alt="Original Image"
+                                style="width: 250px; height: 250px; object-fit: cover;">
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="image" class="form-label">Upload New Image</label>
+                            <input type="file" name="listing[image]" class="form-control">
+                            <div class="valid-feedback">
+                                Image URL looks good!
+                            </div>
+                        </div>
+
+                        <hr class="edit-divider">
+
+                        <div class="row">
+                            <div class="mb-3 col-md-4">
+                                <label for="price" class="form-label">Price</label>
+                                <div class="price-input-wrap">
+                                    <span class="price-prefix">&#8377;</span>
+                                    <input type="number" name="listing[price]" value="<%= listing.price %>"
+                                        class="form-control price-input" required>
+                                    <div class="valid-feedback">
+                                        Price Looks good!
+                                    </div>
+                                    <div id="validationServer03Feedback" class="invalid-feedback">
+                                        Please provide a valid price.
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="mb-3 col-md-8">
+                                <label for="location" class="form-label">Location</label>
+                                <input type="text" name="listing[location]" value="<%= listing.location %>"
+                                    class="form-control" placeholder="City" required>
+                                <div class="valid-feedback">
+                                    Location Looks good!
+                                </div>
+                                <div id="validationServer03Feedback" class="invalid-feedback">
+                                    Please provide a valid location.
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mb-4">
+                            <label for="country" class="form-label">Country</label>
+                            <input type="text" name="listing[country]" value="<%= listing.country %>"
+                                class="form-control" placeholder="Country" required>
+                            <div class="valid-feedback">
+                                Country Looks good!
+                            </div>
+                            <div id="validationServer03Feedback" class="invalid-feedback">
+                                Please provide a valid country.
+                            </div>
+                        </div>
+
+                        <div class="edit-actions">
+                            <a href="/listings/<%= listing._id %>" class="btn edit-cancel-btn">Cancel</a>
+                            <button type="submit" class="btn edit-submit-btn">Save Changes</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+
+        <script>
+            // Example starter JavaScript for disabling form submissions if there are invalid fields
+            (() => {
+                'use strict'
+
+                // Fetch all the forms we want to apply custom Bootstrap validation styles to
+                const forms = document.querySelectorAll('.needs-validation')
+
+                // Loop over them and prevent submission
+                Array.from(forms).forEach(form => {
+                    form.addEventListener('submit', event => {
+                        if (!form.checkValidity()) {
+                            event.preventDefault()
+                            event.stopPropagation()
+                        }
+
+                        form.classList.add('was-validated')
+                    }, false)
+                })
+            })()
+        </script>
+    </body>
